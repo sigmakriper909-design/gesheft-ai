@@ -93,23 +93,6 @@
       color: #00ff00;
       text-shadow: 2px 2px #000;
     }
-    .popup {
-      position: fixed;
-      background: #ff0000;
-      color: white;
-      padding: 15px;
-      border: 4px solid yellow;
-      font-size: 16px;
-      z-index: 9999;
-      animation: shake 0.4s infinite;
-      max-width: 260px;
-      box-shadow: 0 0 20px #ff0;
-    }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-4px); }
-      75% { transform: translateX(4px); }
-    }
     .hebrew {
       direction: rtl;
       font-size: 28px;
@@ -129,7 +112,7 @@
       margin-top: 50px;
     }
 
-    /* Маленькие окна для дофамина */
+    /* Дофамин окна */
     .dopamine-window {
       position: fixed;
       width: 220px;
@@ -211,22 +194,84 @@
       from { transform: translateX(100%); }
       to { transform: translateX(0); }
     }
-    .floating-ad {
-      position: absolute;
-      background: #ff0;
-      color: #000;
-      padding: 6px 12px;
-      border: 2px dashed #f00;
+
+    /* GTA СТРИМ */
+    .gta-stream {
+      position: fixed;
+      top: 100px;
+      left: 10px;
+      width: 320px;
+      background: #111;
+      border: 4px solid #f00;
+      z-index: 9000;
+      box-shadow: 0 0 20px #f00;
       font-size: 12px;
+    }
+    .gta-stream .stream-header {
+      background: #f00;
+      color: #fff;
+      padding: 6px 10px;
       font-weight: bold;
-      z-index: 50;
-      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .gta-stream .live {
+      background: #0f0;
+      color: #000;
+      padding: 2px 6px;
+      border-radius: 3px;
+      animation: blink 0.8s infinite;
+    }
+    .gta-canvas {
+      width: 100%;
+      height: 180px;
+      background: #222;
+      display: block;
+    }
+    .gta-chat {
+      height: 90px;
+      overflow-y: auto;
+      background: #0a0a0a;
+      padding: 6px;
+      color: #0f0;
+      font-size: 11px;
+    }
+    .gta-chat div {
+      margin-bottom: 3px;
+    }
+
+    /* ШАРИКИ ЛАБИРИНТ */
+    .balls-window {
+      position: fixed;
+      bottom: 120px;
+      right: 10px;
+      width: 340px;
+      background: #111;
+      border: 4px solid #0ff;
+      z-index: 9000;
+      box-shadow: 0 0 25px #0ff;
+    }
+    .balls-window .title-bar {
+      background: #0ff;
+      color: #000;
+      padding: 6px 10px;
+      font-weight: bold;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+    }
+    #ballsCanvas {
+      display: block;
+      width: 100%;
+      height: 280px;
+      background: #0a0a1a;
     }
   </style>
 </head>
 <body>
   <marquee behavior="scroll" direction="left" scrollamount="14">
-    ⚡ СРОЧНЫЙ ГЕШЕФТ! ПОКА ГОИ СПЯТ — ЗАКРЫВАЙ СДЕЛКИ! ⚡ МАЗАЛЬ УЖЕ НА СТОРОНЕ ТЕХ, КТО КУПИЛ PRO! ⚡ +47 новых гешефтов за последний час ⚡
+    ⚡ СРОЧНЫЙ ГЕШЕФТ! ПОКА ГОИ СПЯТ — ЗАКРЫВАЙ СДЕЛКИ! ⚡ МАЗАЛЬ УЖЕ НА СТОРОНЕ ТЕХ, КТО КУПИЛ PRO! ⚡ +47 новых гешефтов ⚡ LIVE GTA + ШАРИКИ ⚡
   </marquee>
 
   <div class="header">
@@ -248,8 +293,8 @@
       <h2>💰 Тарифы</h2>
       <p><b>Бесплатный</b> — 3 анализа в месяц. Мазаль может уйти.</p>
       <p><b>PRO</b> — <span class="price">$49</span>/мес</p>
-      <p><b>ЦАДИК</b> — <span class="price">$149</span>/мес (приоритет + личный раввин-бот)</p>
-      <p><b>LIFETIME</b> — <span class="price">$999</span> (навсегда)</p>
+      <p><b>ЦАДИК</b> — <span class="price">$149</span>/мес</p>
+      <p><b>LIFETIME</b> — <span class="price">$999</span></p>
       <br>
       <a href="#" class="btn" onclick="fakeBuy('PRO'); return false;">КУПИТЬ PRO СЕЙЧАС</a>
       <a href="#" class="btn" onclick="fakeBuy('ЦАДИК'); return false;">СТАТЬ ЦАДИКОМ</a>
@@ -257,8 +302,8 @@
 
     <div class="card">
       <h2>🤖 Равви-бот</h2>
-      <p>Задай вопрос про бизнес, налоги или гешефт:</p>
-      <input type="text" id="question" placeholder="Например: стоит ли покупать эту квартиру в Тель-Авиве?" style="width:100%; padding:15px; font-size:18px; background:#111; color:gold; border:3px solid gold;">
+      <p>Задай вопрос про бизнес:</p>
+      <input type="text" id="question" placeholder="Стоит ли покупать квартиру в Тель-Авиве?" style="width:100%; padding:15px; font-size:18px; background:#111; color:gold; border:3px solid gold;">
       <br><br>
       <button class="btn" onclick="askRabbi()">СПРОСИТЬ РАВВИНА</button>
       <div id="answer" style="margin-top:20px; padding:15px; background:#000; border:2px solid #ff0; display:none;"></div>
@@ -266,69 +311,74 @@
 
     <div class="card">
       <h2>📊 Мазаль-дашборд</h2>
-      <p>Сегодня благоприятный день для сделок: <b style="color:#0f0;">ДА</b></p>
+      <p>Сегодня благоприятный день: <b style="color:#0f0;">ДА</b></p>
       <p>Уровень мазаля: <span style="font-size:40px;">★★★★☆</span></p>
-      <p>Рекомендация: купить Pro до конца дня.</p>
     </div>
   </div>
 
-  <!-- ASMR окно -->
+  <!-- GTA СТРИМ -->
+  <div class="gta-stream" id="gtaStream">
+    <div class="stream-header">
+      <span>🎮 GTA V RP LIVE</span>
+      <span class="live">● LIVE</span>
+    </div>
+    <canvas class="gta-canvas" id="gtaCanvas" width="320" height="180"></canvas>
+    <div class="gta-chat" id="gtaChat">
+      <div><span style="color:#f0f">xX_GopStop_Xx:</span> кто тут из Израиля?</div>
+      <div><span style="color:#0ff">MazalKing:</span> гешефт идёт</div>
+    </div>
+  </div>
+
+  <!-- ШАРИКИ КАК В ТТ -->
+  <div class="balls-window" id="ballsWindow">
+    <div class="title-bar">
+      <span>🎲 ШАРИКИ РАЗРУШАЮТ КВАДРАТИКИ</span>
+      <span style="cursor:pointer" onclick="document.getElementById('ballsWindow').style.display='none'">×</span>
+    </div>
+    <canvas id="ballsCanvas" width="340" height="280"></canvas>
+  </div>
+
+  <!-- ASMR -->
   <div class="asmr-box" id="asmrBox">
     <h3>🎧 ASMR Гешефт-релакс</h3>
     <p id="asmrText">* тихое шуршание монет *</p>
-    <p style="font-size:11px; margin-top:6px;">Нажми для больше дофамина ↓</p>
     <button onclick="playASMR()" style="margin-top:8px; padding:6px 12px; background:#ff00ff; border:none; color:#fff; font-weight:bold; cursor:pointer;">ВКЛЮЧИТЬ ASMR</button>
     <button onclick="document.getElementById('asmrBox').style.display='none'" style="margin-top:8px; padding:4px 8px; background:#333; border:none; color:#aaa; cursor:pointer;">х</button>
   </div>
 
   <div class="footer">
     <p>© 2026 Гешефт.AI — Все права защищены Торой</p>
-    <p style="font-size:14px; color:#888;">Это максимально уебищный SaaS. Не используйте для реальных решений.</p>
+    <p style="font-size:14px; color:#888;">Максимально уебищный SaaS + дофамин из ТТ</p>
     <p class="hebrew">שלום</p>
   </div>
 
   <script>
+    // ===== ОБЩИЕ ФУНКЦИИ =====
     const answers = [
-      "По Галахе — купай. Мазаль сейчас на твоей стороне.",
-      "Раввин говорит: нужно больше данных. Купи Pro.",
-      "Это выгодный гешефт. Закрывай до шабата.",
-      "Талмуд гласит: лучше перестраховаться. И купить Цадик-план.",
-      "Гои уже смотрят на эту сделку. Торопись.",
-      "По звёздам — да. По кошельку — тоже да. Купай Pro."
+      "По Галахе — купай. Мазаль на твоей стороне.",
+      "Раввин: нужно больше данных. Купи Pro.",
+      "Выгодный гешефт. Закрывай до шабата.",
+      "Талмуд: лучше купить Цадик-план.",
+      "Гои уже смотрят. Торопись.",
+      "По звёздам — да. Купай Pro."
     ];
 
     function askRabbi() {
       const q = document.getElementById('question').value;
-      if (!q) {
-        alert('Задай вопрос, брат!');
-        return;
-      }
+      if (!q) { alert('Задай вопрос!'); return; }
       const ans = answers[Math.floor(Math.random() * answers.length)];
       const div = document.getElementById('answer');
       div.style.display = 'block';
-      div.innerHTML = '<b>Раввин отвечает:</b><br>' + ans;
-      spawnDopamine('+Мазаль за вопрос раввину');
+      div.innerHTML = '<b>Раввин:</b><br>' + ans;
+      spawnDopamine('+Мазаль за вопрос');
     }
 
     function fakeBuy(plan) {
-      alert('Мазаль уже на твоей стороне!\n' + plan + ' активирован... (нет)');
-      spawnDopamine('+Купил ' + plan + ' (почти)');
-      showNotification('💰 Оплата принята! (шутка)');
+      alert('Мазаль на твоей стороне!\n' + plan + ' активирован... (нет)');
+      spawnDopamine('+Купил ' + plan);
     }
 
-    // ===== ДОФАМИН МАШИНА =====
-    const dopamineMessages = [
-      "+Новый гешефт найден!",
-      "+Мазаль +12%",
-      "Гои проспали сделку",
-      "+Раввин одобрил",
-      "Срочно! Только 2 места",
-      "+Кешбэк активирован",
-      "Мазаль растёт",
-      "+Бесплатный анализ",
-      "Кто-то купил PRO",
-      "+Шекель на счёт"
-    ];
+    const dopamineMessages = ["+Новый гешефт!","+Мазаль +12%","Гои проспали","+Раввин одобрил","Срочно! 2 места","+Кешбэк","Мазаль растёт","+Шекель"];
 
     function spawnDopamine(custom) {
       const win = document.createElement('div');
@@ -350,14 +400,7 @@
     }
 
     function spawnAd() {
-      const ads = [
-        "🔥 КУПИ PRO СЕЙЧАС",
-        "⚠️ МАЗАЛЬ УХОДИТ",
-        "💸 +$1200 СЕГОДНЯ",
-        "🔝 ТОЛЬКО 3 МЕСТА",
-        "✨ ЦАДИК БЕСПЛАТНО",
-        "💥 ГОИ УЖЕ ПОКУПАЮТ"
-      ];
+      const ads = ["🔥 КУПИ PRO","⚠️ МАЗАЛЬ УХОДИТ","💸 +$1200","🔝 ТОЛЬКО 3 МЕСТА","✨ ЦАДИК"];
       const ad = document.createElement('div');
       ad.className = 'ad-banner';
       ad.innerText = ads[Math.floor(Math.random() * ads.length)];
@@ -368,51 +411,284 @@
       setTimeout(() => ad.remove(), 5000);
     }
 
-    // ASMR
-    const asmrPhrases = [
-      "* тихое шуршание монет *",
-      "* шёлк золотых монет *",
-      "* шёпот раввина: мазаль... *",
-      "* звук печатающегося чека *",
-      "* мягкий звук открывающегося сейфа *",
-      "* асмр: пересчёт прибыли *",
-      "* шёпот: купи pro... *",
-      "* звук падающих монет *"
-    ];
-
+    const asmrPhrases = ["* шуршание монет *","* шёпот раввина *","* звук чека *","* звук сейфа *","* пересчёт прибыли *"];
     function playASMR() {
       const text = document.getElementById('asmrText');
       let i = 0;
       const interval = setInterval(() => {
         text.innerText = asmrPhrases[i % asmrPhrases.length];
         i++;
-        spawnDopamine('+АSMR дофамин');
-        if (i > 12) clearInterval(interval);
-      }, 800);
-
-      // Простой звук через Web Audio (beep)
+        spawnDopamine('+АSMR');
+        if (i > 10) clearInterval(interval);
+      }, 700);
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.frequency.value = 400 + Math.random() * 200;
-        gain.gain.value = 0.05;
-        osc.start();
-        setTimeout(() => osc.stop(), 150);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.frequency.value = 350 + Math.random()*150;
+        gain.gain.value = 0.04;
+        osc.start(); setTimeout(() => osc.stop(), 120);
       } catch(e) {}
     }
 
-    // Автозапуск дофамина
-    setInterval(() => spawnDopamine(), 3500);
-    setInterval(() => spawnAd(), 4500);
-    setInterval(() => showNotification(dopamineMessages[Math.floor(Math.random() * dopamineMessages.length)]), 6000);
+    setInterval(() => spawnDopamine(), 3800);
+    setInterval(() => spawnAd(), 5000);
+    setInterval(() => showNotification(dopamineMessages[Math.floor(Math.random()*dopamineMessages.length)]), 6500);
+    setTimeout(() => spawnDopamine('Добро пожаловать!'), 1200);
 
-    // Первые попапы
-    setTimeout(() => spawnDopamine('Добро пожаловать в Гешефт.AI'), 1500);
-    setTimeout(() => spawnAd(), 2500);
-    setTimeout(() => showNotification('🔔 +1 новый гешефт рядом с тобой'), 4000);
+    // ===== GTA СТРИМ (фейк) =====
+    const gtaCanvas = document.getElementById('gtaCanvas');
+    const gtaCtx = gtaCanvas.getContext('2d');
+    let gtaCars = [];
+    let gtaTime = 0;
+
+    function initGTA() {
+      for (let i = 0; i < 5; i++) {
+        gtaCars.push({
+          x: Math.random() * 320,
+          y: 40 + Math.random() * 100,
+          speed: 1 + Math.random() * 2,
+          color: ['#f00','#0f0','#00f','#ff0','#f0f'][i],
+          w: 30 + Math.random()*15
+        });
+      }
+    }
+    initGTA();
+
+    function drawGTA() {
+      gtaTime++;
+      // небо
+      gtaCtx.fillStyle = '#1a3a5c';
+      gtaCtx.fillRect(0, 0, 320, 80);
+      // земля
+      gtaCtx.fillStyle = '#333';
+      gtaCtx.fillRect(0, 80, 320, 100);
+      // дорога
+      gtaCtx.fillStyle = '#222';
+      gtaCtx.fillRect(0, 100, 320, 50);
+      gtaCtx.strokeStyle = '#ff0';
+      gtaCtx.setLineDash([10, 10]);
+      gtaCtx.beginPath();
+      gtaCtx.moveTo(0, 125);
+      gtaCtx.lineTo(320, 125);
+      gtaCtx.stroke();
+      gtaCtx.setLineDash([]);
+
+      // машины
+      gtaCars.forEach(car => {
+        car.x += car.speed;
+        if (car.x > 340) car.x = -40;
+        gtaCtx.fillStyle = car.color;
+        gtaCtx.fillRect(car.x, car.y, car.w, 18);
+        gtaCtx.fillStyle = '#88f';
+        gtaCtx.fillRect(car.x + 5, car.y + 3, 10, 8);
+      });
+
+      // фейк UI
+      gtaCtx.fillStyle = 'rgba(0,0,0,0.6)';
+      gtaCtx.fillRect(5, 5, 90, 20);
+      gtaCtx.fillStyle = '#0f0';
+      gtaCtx.font = '12px monospace';
+      gtaCtx.fillText('WANTED ★★☆☆☆', 10, 19);
+
+      gtaCtx.fillStyle = 'rgba(0,0,0,0.6)';
+      gtaCtx.fillRect(220, 5, 95, 20);
+      gtaCtx.fillStyle = '#ff0';
+      gtaCtx.fillText('$ ' + (12000 + Math.floor(gtaTime/10)), 225, 19);
+
+      requestAnimationFrame(drawGTA);
+    }
+    drawGTA();
+
+    // чат GTA
+    const chatMessages = [
+      {user: 'xX_GopStop_Xx', color:'#f0f', text: 'кто тут из Израиля?'},
+      {user: 'MazalKing', color:'#0ff', text: 'гешефт идёт 💰'},
+      {user: 'Rabbi_RP', color:'#ff0', text: 'по Галахе можно'},
+      {user: 'LosSantosJew', color:'#0f0', text: 'купил Pro и поехал'},
+      {user: 'WantedLvl5', color:'#f00', text: 'police behind me'},
+      {user: 'ShekelBoss', color:'#ff0', text: '+шекель в банк'},
+      {user: 'GTA_Mazal', color:'#0ff', text: 'это лучший стрим'},
+      {user: 'Cop_Hunter', color:'#f00', text: 'freeze!'},
+      {user: 'Vinewood_King', color:'#f0f', text: 'новый гешефт в банке'}
+    ];
+    let chatIdx = 0;
+    setInterval(() => {
+      const chat = document.getElementById('gtaChat');
+      const msg = chatMessages[chatIdx % chatMessages.length];
+      const div = document.createElement('div');
+      div.innerHTML = `<span style="color:${msg.color}">${msg.user}:</span> ${msg.text}`;
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+      if (chat.children.length > 8) chat.removeChild(chat.firstChild);
+      chatIdx++;
+    }, 2800);
+
+    // ===== ШАРИКИ КАК В ТИКТОКЕ =====
+    const canvas = document.getElementById('ballsCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = 340, H = 280;
+
+    // Палка (отбивалка)
+    let paddle = { x: W/2 - 40, y: H - 30, w: 80, h: 12 };
+
+    // Шарики
+    let balls = [];
+    function spawnBall() {
+      balls.push({
+        x: paddle.x + paddle.w/2,
+        y: paddle.y - 15,
+        vx: (Math.random() - 0.5) * 6,
+        vy: -6 - Math.random() * 3,
+        r: 6 + Math.random() * 4,
+        color: `hsl(${Math.random()*360}, 90%, 60%)`
+      });
+    }
+
+    // Квадратики (лабиринт)
+    let blocks = [];
+    function initBlocks() {
+      blocks = [];
+      const cols = 8, rows = 5;
+      const bw = 36, bh = 18;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          // небольшие пропуски чтобы был лабиринт
+          if (Math.random() > 0.25) {
+            blocks.push({
+              x: 15 + c * (bw + 4),
+              y: 20 + r * (bh + 4),
+              w: bw,
+              h: bh,
+              hp: 1 + Math.floor(Math.random() * 2),
+              color: `hsl(${(c*40 + r*20)%360}, 80%, 55%)`
+            });
+          }
+        }
+      }
+    }
+    initBlocks();
+
+    // Стены лабиринта (простые)
+    const walls = [
+      {x: 0, y: 0, w: W, h: 8},
+      {x: 0, y: 0, w: 8, h: H},
+      {x: W-8, y: 0, w: 8, h: H}
+    ];
+
+    let mouseX = W/2;
+    canvas.addEventListener('mousemove', e => {
+      const rect = canvas.getBoundingClientRect();
+      mouseX = e.clientX - rect.left;
+    });
+    canvas.addEventListener('touchmove', e => {
+      e.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      mouseX = e.touches[0].clientX - rect.left;
+    }, {passive: false});
+
+    // автоспавн шариков
+    setInterval(spawnBall, 900);
+
+    function updateBalls() {
+      paddle.x = Math.max(0, Math.min(W - paddle.w, mouseX - paddle.w/2));
+
+      for (let i = balls.length - 1; i >= 0; i--) {
+        let b = balls[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vy += 0.15; // гравитация
+
+        // стены
+        if (b.x - b.r < 8) { b.x = 8 + b.r; b.vx *= -0.9; }
+        if (b.x + b.r > W - 8) { b.x = W - 8 - b.r; b.vx *= -0.9; }
+        if (b.y - b.r < 8) { b.y = 8 + b.r; b.vy *= -0.85; }
+
+        // палка
+        if (b.y + b.r > paddle.y && b.y - b.r < paddle.y + paddle.h &&
+            b.x > paddle.x && b.x < paddle.x + paddle.w && b.vy > 0) {
+          b.vy *= -1.05;
+          b.vx += (b.x - (paddle.x + paddle.w/2)) * 0.15;
+          b.y = paddle.y - b.r;
+        }
+
+        // квадратики
+        for (let j = blocks.length - 1; j >= 0; j--) {
+          let bl = blocks[j];
+          if (b.x + b.r > bl.x && b.x - b.r < bl.x + bl.w &&
+              b.y + b.r > bl.y && b.y - b.r < bl.y + bl.h) {
+            bl.hp--;
+            // отскок
+            const overlapX = Math.min(b.x + b.r - bl.x, bl.x + bl.w - (b.x - b.r));
+            const overlapY = Math.min(b.y + b.r - bl.y, bl.y + bl.h - (b.y - b.r));
+            if (overlapX < overlapY) b.vx *= -1;
+            else b.vy *= -1;
+
+            if (bl.hp <= 0) {
+              blocks.splice(j, 1);
+              spawnDopamine('+Квадратик разбит!');
+            }
+            break;
+          }
+        }
+
+        // улетели вниз
+        if (b.y > H + 20) balls.splice(i, 1);
+      }
+
+      // если все разбили — новые
+      if (blocks.length < 5) initBlocks();
+    }
+
+    function drawBalls() {
+      ctx.fillStyle = '#0a0a1a';
+      ctx.fillRect(0, 0, W, H);
+
+      // стены
+      ctx.fillStyle = '#444';
+      walls.forEach(w => ctx.fillRect(w.x, w.y, w.w, w.h));
+
+      // квадратики
+      blocks.forEach(bl => {
+        ctx.fillStyle = bl.color;
+        ctx.fillRect(bl.x, bl.y, bl.w, bl.h);
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(bl.x, bl.y, bl.w, bl.h);
+        if (bl.hp > 1) {
+          ctx.fillStyle = '#fff';
+          ctx.font = '10px Arial';
+          ctx.fillText(bl.hp, bl.x + 12, bl.y + 13);
+        }
+      });
+
+      // палка
+      ctx.fillStyle = '#0ff';
+      ctx.fillRect(paddle.x, paddle.y, paddle.w, paddle.h);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(paddle.x + 5, paddle.y + 3, paddle.w - 10, 4);
+
+      // шарики
+      balls.forEach(b => {
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fillStyle = b.color;
+        ctx.fill();
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      });
+
+      // счётчик
+      ctx.fillStyle = '#0f0';
+      ctx.font = '12px monospace';
+      ctx.fillText('Шарики: ' + balls.length + ' | Блоки: ' + blocks.length, 10, H - 8);
+
+      updateBalls();
+      requestAnimationFrame(drawBalls);
+    }
+    drawBalls();
   </script>
 </body>
 </html>
