@@ -95,21 +95,20 @@
     }
     .popup {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
       background: #ff0000;
       color: white;
-      padding: 20px;
+      padding: 15px;
       border: 4px solid yellow;
-      font-size: 20px;
+      font-size: 16px;
       z-index: 9999;
-      animation: shake 0.5s infinite;
-      max-width: 300px;
+      animation: shake 0.4s infinite;
+      max-width: 260px;
+      box-shadow: 0 0 20px #ff0;
     }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-5px); }
-      75% { transform: translateX(5px); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
     }
     .hebrew {
       direction: rtl;
@@ -129,11 +128,105 @@
       border-top: 10px solid gold;
       margin-top: 50px;
     }
+
+    /* Маленькие окна для дофамина */
+    .dopamine-window {
+      position: fixed;
+      width: 220px;
+      background: #111;
+      border: 3px solid #0f0;
+      border-radius: 8px;
+      padding: 10px;
+      z-index: 10000;
+      font-size: 13px;
+      box-shadow: 0 0 15px #0f0;
+      animation: popIn 0.3s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .dopamine-window .title {
+      background: #0f0;
+      color: #000;
+      font-weight: bold;
+      padding: 4px 8px;
+      margin: -10px -10px 8px -10px;
+      font-size: 12px;
+    }
+    .dopamine-window .close {
+      float: right;
+      cursor: pointer;
+      color: #f00;
+      font-weight: bold;
+    }
+    .ad-banner {
+      position: fixed;
+      background: linear-gradient(90deg, #ff0, #f0f, #0ff);
+      color: #000;
+      font-weight: bold;
+      padding: 8px 15px;
+      z-index: 9998;
+      font-size: 14px;
+      border: 2px solid #000;
+      animation: flash 0.8s infinite;
+      cursor: pointer;
+    }
+    @keyframes flash {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+    .asmr-box {
+      position: fixed;
+      bottom: 10px;
+      left: 10px;
+      width: 280px;
+      background: #1a0033;
+      border: 3px solid #ff00ff;
+      padding: 12px;
+      z-index: 10001;
+      color: #ff99ff;
+      font-size: 13px;
+      box-shadow: 0 0 25px #ff00ff;
+    }
+    .asmr-box h3 {
+      color: #ff0;
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+    .notification {
+      position: fixed;
+      top: 80px;
+      right: 10px;
+      background: #003300;
+      border: 2px solid #0f0;
+      color: #0f0;
+      padding: 10px 15px;
+      z-index: 10002;
+      font-size: 13px;
+      max-width: 250px;
+      animation: slideIn 0.4s ease;
+    }
+    @keyframes slideIn {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    .floating-ad {
+      position: absolute;
+      background: #ff0;
+      color: #000;
+      padding: 6px 12px;
+      border: 2px dashed #f00;
+      font-size: 12px;
+      font-weight: bold;
+      z-index: 50;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
-  <marquee behavior="scroll" direction="left" scrollamount="12">
-    ⚡ СРОЧНЫЙ ГЕШЕФТ! ПОКА ГОИ СПЯТ — ЗАКРЫВАЙ СДЕЛКИ! ⚡ МАЗАЛЬ УЖЕ НА СТОРОНЕ ТЕХ, КТО КУПИЛ PRO! ⚡
+  <marquee behavior="scroll" direction="left" scrollamount="14">
+    ⚡ СРОЧНЫЙ ГЕШЕФТ! ПОКА ГОИ СПЯТ — ЗАКРЫВАЙ СДЕЛКИ! ⚡ МАЗАЛЬ УЖЕ НА СТОРОНЕ ТЕХ, КТО КУПИЛ PRO! ⚡ +47 новых гешефтов за последний час ⚡
   </marquee>
 
   <div class="header">
@@ -158,8 +251,8 @@
       <p><b>ЦАДИК</b> — <span class="price">$149</span>/мес (приоритет + личный раввин-бот)</p>
       <p><b>LIFETIME</b> — <span class="price">$999</span> (навсегда)</p>
       <br>
-      <a href="#" class="btn" onclick="alert('\u041c\u0430\u0437\u0430\u043b\u044c \u0443\u0436\u0435 \u043d\u0430 \u0442\u0432\u043e\u0435\u0439 \u0441\u0442\u043e\u0440\u043e\u043d\u0435! \u041e\u043f\u043b\u0430\u0442\u0430 \u043f\u0440\u0438\u043c\u0435\u0442\u0441\u044f... (\u043d\u0435\u0442)'); return false;">КУПИТЬ PRO СЕЙЧАС</a>
-      <a href="#" class="btn" onclick="alert('\u0426\u0430\u0434\u0438\u043a \u0430\u043a\u0442\u0438\u0432\u0438\u0440\u043e\u0432\u0430\u043d. \u0420\u0430\u0432\u0432\u0438\u043d \u0443\u0436\u0435 \u0435\u0434\u0435\u0442.'); return false;">СТАТЬ ЦАДИКОМ</a>
+      <a href="#" class="btn" onclick="fakeBuy('PRO'); return false;">КУПИТЬ PRO СЕЙЧАС</a>
+      <a href="#" class="btn" onclick="fakeBuy('ЦАДИК'); return false;">СТАТЬ ЦАДИКОМ</a>
     </div>
 
     <div class="card">
@@ -179,10 +272,13 @@
     </div>
   </div>
 
-  <div class="popup" id="popup">
-    ⚠️ МАЗАЛЬ УХОДИТ!<br>
-    Осталось 3 бесплатных анализа.<br>
-    <button onclick="document.getElementById('popup').style.display='none'" style="margin-top:10px; padding:5px 15px;">Закрыть</button>
+  <!-- ASMR окно -->
+  <div class="asmr-box" id="asmrBox">
+    <h3>🎧 ASMR Гешефт-релакс</h3>
+    <p id="asmrText">* тихое шуршание монет *</p>
+    <p style="font-size:11px; margin-top:6px;">Нажми для больше дофамина ↓</p>
+    <button onclick="playASMR()" style="margin-top:8px; padding:6px 12px; background:#ff00ff; border:none; color:#fff; font-weight:bold; cursor:pointer;">ВКЛЮЧИТЬ ASMR</button>
+    <button onclick="document.getElementById('asmrBox').style.display='none'" style="margin-top:8px; padding:4px 8px; background:#333; border:none; color:#aaa; cursor:pointer;">х</button>
   </div>
 
   <div class="footer">
@@ -211,12 +307,112 @@
       const div = document.getElementById('answer');
       div.style.display = 'block';
       div.innerHTML = '<b>Раввин отвечает:</b><br>' + ans;
+      spawnDopamine('+Мазаль за вопрос раввину');
     }
 
-    // Попап через 5 секунд
-    setTimeout(() => {
-      document.getElementById('popup').style.display = 'block';
-    }, 5000);
+    function fakeBuy(plan) {
+      alert('Мазаль уже на твоей стороне!\n' + plan + ' активирован... (нет)');
+      spawnDopamine('+Купил ' + plan + ' (почти)');
+      showNotification('💰 Оплата принята! (шутка)');
+    }
+
+    // ===== ДОФАМИН МАШИНА =====
+    const dopamineMessages = [
+      "+Новый гешефт найден!",
+      "+Мазаль +12%",
+      "Гои проспали сделку",
+      "+Раввин одобрил",
+      "Срочно! Только 2 места",
+      "+Кешбэк активирован",
+      "Мазаль растёт",
+      "+Бесплатный анализ",
+      "Кто-то купил PRO",
+      "+Шекель на счёт"
+    ];
+
+    function spawnDopamine(custom) {
+      const win = document.createElement('div');
+      win.className = 'dopamine-window';
+      const msg = custom || dopamineMessages[Math.floor(Math.random() * dopamineMessages.length)];
+      win.innerHTML = `<div class="title">💰 ДОФАМИН <span class="close" onclick="this.parentElement.parentElement.remove()">×</span></div>${msg}`;
+      win.style.left = (Math.random() * (window.innerWidth - 240)) + 'px';
+      win.style.top = (80 + Math.random() * (window.innerHeight - 200)) + 'px';
+      document.body.appendChild(win);
+      setTimeout(() => win.remove(), 4000);
+    }
+
+    function showNotification(text) {
+      const n = document.createElement('div');
+      n.className = 'notification';
+      n.innerHTML = text;
+      document.body.appendChild(n);
+      setTimeout(() => n.remove(), 3500);
+    }
+
+    function spawnAd() {
+      const ads = [
+        "🔥 КУПИ PRO СЕЙЧАС",
+        "⚠️ МАЗАЛЬ УХОДИТ",
+        "💸 +$1200 СЕГОДНЯ",
+        "🔝 ТОЛЬКО 3 МЕСТА",
+        "✨ ЦАДИК БЕСПЛАТНО",
+        "💥 ГОИ УЖЕ ПОКУПАЮТ"
+      ];
+      const ad = document.createElement('div');
+      ad.className = 'ad-banner';
+      ad.innerText = ads[Math.floor(Math.random() * ads.length)];
+      ad.style.left = (Math.random() * (window.innerWidth - 200)) + 'px';
+      ad.style.top = (Math.random() * (window.innerHeight - 60)) + 'px';
+      ad.onclick = () => { fakeBuy('PRO'); ad.remove(); };
+      document.body.appendChild(ad);
+      setTimeout(() => ad.remove(), 5000);
+    }
+
+    // ASMR
+    const asmrPhrases = [
+      "* тихое шуршание монет *",
+      "* шёлк золотых монет *",
+      "* шёпот раввина: мазаль... *",
+      "* звук печатающегося чека *",
+      "* мягкий звук открывающегося сейфа *",
+      "* асмр: пересчёт прибыли *",
+      "* шёпот: купи pro... *",
+      "* звук падающих монет *"
+    ];
+
+    function playASMR() {
+      const text = document.getElementById('asmrText');
+      let i = 0;
+      const interval = setInterval(() => {
+        text.innerText = asmrPhrases[i % asmrPhrases.length];
+        i++;
+        spawnDopamine('+АSMR дофамин');
+        if (i > 12) clearInterval(interval);
+      }, 800);
+
+      // Простой звук через Web Audio (beep)
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.frequency.value = 400 + Math.random() * 200;
+        gain.gain.value = 0.05;
+        osc.start();
+        setTimeout(() => osc.stop(), 150);
+      } catch(e) {}
+    }
+
+    // Автозапуск дофамина
+    setInterval(() => spawnDopamine(), 3500);
+    setInterval(() => spawnAd(), 4500);
+    setInterval(() => showNotification(dopamineMessages[Math.floor(Math.random() * dopamineMessages.length)]), 6000);
+
+    // Первые попапы
+    setTimeout(() => spawnDopamine('Добро пожаловать в Гешефт.AI'), 1500);
+    setTimeout(() => spawnAd(), 2500);
+    setTimeout(() => showNotification('🔔 +1 новый гешефт рядом с тобой'), 4000);
   </script>
 </body>
 </html>
