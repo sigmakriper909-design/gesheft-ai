@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Гешефт.AI — Автоматический гешефт для своих</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: linear-gradient(45deg, #1a1a00, #4a3c00, #1a1a00);
+      color: gold;
+      font-family: "Comic Sans MS", "Arial Black", cursive, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .header {
+      background: #000;
+      border-bottom: 8px solid gold;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+    }
+    .header h1 {
+      font-size: 48px;
+      text-shadow: 4px 4px 0 #ff0000, -2px -2px 0 #00ff00;
+      animation: blink 1s infinite;
+    }
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0.3; }
+    }
+    .menora {
+      font-size: 60px;
+      display: inline-block;
+      animation: spin 3s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+    .card {
+      background: #2a2a00;
+      border: 6px dashed gold;
+      border-radius: 0;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 10px 10px 0 #ff00ff;
+      transform: rotate(-1deg);
+    }
+    .card:nth-child(even) {
+      transform: rotate(1.5deg);
+      box-shadow: -10px 10px 0 #00ffff;
+    }
+    h2 {
+      color: #ffff00;
+      font-size: 32px;
+      margin-bottom: 15px;
+      text-decoration: underline wavy red;
+    }
+    p, li {
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+    .btn {
+      display: inline-block;
+      background: linear-gradient(to bottom, #ffd700, #b8860b);
+      color: #000;
+      font-size: 24px;
+      font-weight: bold;
+      padding: 20px 40px;
+      border: 5px solid #ff0000;
+      text-decoration: none;
+      margin: 10px;
+      cursor: pointer;
+      text-transform: uppercase;
+      box-shadow: 5px 5px 0 #000;
+      transition: all 0.1s;
+    }
+    .btn:hover {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0 #000;
+      background: #ff0000;
+      color: gold;
+    }
+    .price {
+      font-size: 48px;
+      color: #00ff00;
+      text-shadow: 2px 2px #000;
+    }
+    .popup {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ff0000;
+      color: white;
+      padding: 20px;
+      border: 4px solid yellow;
+      font-size: 20px;
+      z-index: 9999;
+      animation: shake 0.5s infinite;
+      max-width: 300px;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .hebrew {
+      direction: rtl;
+      font-size: 28px;
+      color: #ff69b4;
+    }
+    marquee {
+      background: red;
+      color: yellow;
+      font-size: 22px;
+      padding: 10px;
+    }
+    .footer {
+      text-align: center;
+      padding: 40px;
+      background: #000;
+      border-top: 10px solid gold;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+  <marquee behavior="scroll" direction="left" scrollamount="12">
+    ⚡ СРОЧНЫЙ ГЕШЕФТ! ПОКА ГОИ СПЯТ — ЗАКРЫВАЙ СДЕЛКИ! ⚡ МАЗАЛЬ УЖЕ НА СТОРОНЕ ТЕХ, КТО КУПИЛ PRO! ⚡
+  </marquee>
+
+  <div class="header">
+    <span class="menora">🕎</span>
+    <h1>ГЕШЕФТ.AI</h1>
+    <p style="font-size: 24px; margin-top: 10px;">Автоматический поиск и закрытие гешефтов для своих</p>
+    <p class="hebrew">ברוך הבא וברוך השם</p>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <h2>🚀 Что это?</h2>
+      <p>Единственный в мире SaaS, который понимает <b>настоящий гешефт</b>.</p>
+      <p>Наш равви-бот анализирует рынок, находит выгодные сделки и говорит тебе, когда лучше закрывать.</p>
+      <p style="color: #ff6666;">Внимание: пока гои спят — мы уже работаем.</p>
+    </div>
+
+    <div class="card">
+      <h2>💰 Тарифы</h2>
+      <p><b>Бесплатный</b> — 3 анализа в месяц. Мазаль может уйти.</p>
+      <p><b>PRO</b> — <span class="price">$49</span>/мес</p>
+      <p><b>ЦАДИК</b> — <span class="price">$149</span>/мес (приоритет + личный раввин-бот)</p>
+      <p><b>LIFETIME</b> — <span class="price">$999</span> (навсегда)</p>
+      <br>
+      <a href="#" class="btn" onclick="alert('\u041c\u0430\u0437\u0430\u043b\u044c \u0443\u0436\u0435 \u043d\u0430 \u0442\u0432\u043e\u0435\u0439 \u0441\u0442\u043e\u0440\u043e\u043d\u0435! \u041e\u043f\u043b\u0430\u0442\u0430 \u043f\u0440\u0438\u043c\u0435\u0442\u0441\u044f... (\u043d\u0435\u0442)'); return false;">КУПИТЬ PRO СЕЙЧАС</a>
+      <a href="#" class="btn" onclick="alert('\u0426\u0430\u0434\u0438\u043a \u0430\u043a\u0442\u0438\u0432\u0438\u0440\u043e\u0432\u0430\u043d. \u0420\u0430\u0432\u0432\u0438\u043d \u0443\u0436\u0435 \u0435\u0434\u0435\u0442.'); return false;">СТАТЬ ЦАДИКОМ</a>
+    </div>
+
+    <div class="card">
+      <h2>🤖 Равви-бот</h2>
+      <p>Задай вопрос про бизнес, налоги или гешефт:</p>
+      <input type="text" id="question" placeholder="Например: стоит ли покупать эту квартиру в Тель-Авиве?" style="width:100%; padding:15px; font-size:18px; background:#111; color:gold; border:3px solid gold;">
+      <br><br>
+      <button class="btn" onclick="askRabbi()">СПРОСИТЬ РАВВИНА</button>
+      <div id="answer" style="margin-top:20px; padding:15px; background:#000; border:2px solid #ff0; display:none;"></div>
+    </div>
+
+    <div class="card">
+      <h2>📊 Мазаль-дашборд</h2>
+      <p>Сегодня благоприятный день для сделок: <b style="color:#0f0;">ДА</b></p>
+      <p>Уровень мазаля: <span style="font-size:40px;">★★★★☆</span></p>
+      <p>Рекомендация: купить Pro до конца дня.</p>
+    </div>
+  </div>
+
+  <div class="popup" id="popup">
+    ⚠️ МАЗАЛЬ УХОДИТ!<br>
+    Осталось 3 бесплатных анализа.<br>
+    <button onclick="document.getElementById('popup').style.display='none'" style="margin-top:10px; padding:5px 15px;">Закрыть</button>
+  </div>
+
+  <div class="footer">
+    <p>© 2026 Гешефт.AI — Все права защищены Торой</p>
+    <p style="font-size:14px; color:#888;">Это максимально уебищный SaaS. Не используйте для реальных решений.</p>
+    <p class="hebrew">שלום</p>
+  </div>
+
+  <script>
+    const answers = [
+      "По Галахе — купай. Мазаль сейчас на твоей стороне.",
+      "Раввин говорит: нужно больше данных. Купи Pro.",
+      "Это выгодный гешефт. Закрывай до шабата.",
+      "Талмуд гласит: лучше перестраховаться. И купить Цадик-план.",
+      "Гои уже смотрят на эту сделку. Торопись.",
+      "По звёздам — да. По кошельку — тоже да. Купай Pro."
+    ];
+
+    function askRabbi() {
+      const q = document.getElementById('question').value;
+      if (!q) {
+        alert('Задай вопрос, брат!');
+        return;
+      }
+      const ans = answers[Math.floor(Math.random() * answers.length)];
+      const div = document.getElementById('answer');
+      div.style.display = 'block';
+      div.innerHTML = '<b>Раввин отвечает:</b><br>' + ans;
+    }
+
+    // Попап через 5 секунд
+    setTimeout(() => {
+      document.getElementById('popup').style.display = 'block';
+    }, 5000);
+  </script>
+</body>
+</html>
